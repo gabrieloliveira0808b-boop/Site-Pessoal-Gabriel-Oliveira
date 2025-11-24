@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início • Gabriel Oliveira Brighi Sanches</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">G</div>
+                <div class="logo-text">Gabriel<span>Sanches</span></div>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="pages/curriculo.html">Currículo</a></li>
+                    <li><a href="pages/ciencias-da-natureza.html">Ciências da Natureza</a></li>
+                    <li><a href="pages/ciencias-humanas.html">Ciências Humanas</a></li>
+                    <li><a href="pages/linguagens.html">Linguagens</a></li>
+                    <li><a href="pages/matematica.html">Matemática</a></li>
+                    <li><a href="pages/iot.html">IoT</a></li>
+                    <li><a href="pages/hobbies.html">Hobbies</a></li>
+                    <li><a href="pages/votacao.html">Votação</a></li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="content-section">
+                <h1>Meu site pessoal - <span>Gabriel Oliveira Brighi Sanches</span></h1>
+                <p>Tenho 17 anos e estou cursando o Ensino Médio técnico no Senac Nações Unidas, na área de Internet das Coisas. Sou criativo e tenho disposição para aprender. O meu objetivo com este site é apresentar os meus trabalhos e atividades realizados durante o ano letivo. As atividades serão separadas por matérias correspondentes para melhor organização. Uma ótima apreciação!</p>
+                
+                <figure class="content-figure">
+                    <img src="../modelo preliminar de site/img/foto eu.png" alt="Imagem ilustrativa para a seção Início">
+                    <figcaption>Localização: Mirante do Edifício Altino Arantes</figcaption>
+                </figure>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">17</span>
+                        <span class="stat-label">Anos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3º</span>
+                        <span class="stat-label">Ano EM</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">IoT</span>
+                        <span class="stat-label">Especialização</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Gabriel Oliveira Brighi Sanches</p>
+                <p>Estudante do Ensino Médio Técnico - Internet das Coisas</p>
+                <p>Senac Nações Unidas</p>
+                <p class="quote">"O conhecimento é a base do sucesso."</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

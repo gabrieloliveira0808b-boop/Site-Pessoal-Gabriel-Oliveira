@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciências da Natureza • Gabriel Oliveira Brighi Sanches</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">G</div>
+                <div class="logo-text">Gabriel<span>Sanches</span></div>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="curriculo.html">Currículo</a></li>
+                    <li><a href="ciencias-da-natureza.html">Ciências da Natureza</a></li>
+                    <li><a href="ciencias-humanas.html">Ciências Humanas</a></li>
+                    <li><a href="linguagens.html">Linguagens</a></li>
+                    <li><a href="matematica.html">Matemática</a></li>
+                    <li><a href="iot.html">IoT</a></li>
+                    <li><a href="hobbies.html">Hobbies</a></li>
+                    <li><a href="votacao.html">Votação</a></li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="sciences-section">
+                <h1>Ciências da <span>Natureza</span></h1>
+                
+                <p>As Ciências da Natureza são as disciplinas que estudam o mundo natural e seus fenômenos, englobando áreas como Biologia, Física e Química. Elas se concentram nos aspectos físicos, químicos e biológicos dos seres vivos e do ambiente, em contraste com as ciências humanas que focam no comportamento e na sociedade. O objetivo é compreender o universo, desde as partículas subatômicas até os ecossistemas.</p>
+                
+                <figure class="sciences-figure">
+                    <img src="../img/imagem de cn.jpg" alt="Imagem ilustrativa para a seção Ciências da Natureza">
+                    <figcaption>QUÍMICA, FÍSICA e BIOLOGIA são a base das Ciências da Natureza.</figcaption>
+                </figure>
+            </section>
+
+            <!-- Abas de Química, Física e Biologia -->
+            <details class="sciences-tabs">
+                <summary>Escolha sua área</summary>
+                <ul class="abas">
+                    <li><a href="quimica.html">Química</a></li>
+                    <li><a href="fisica.html">Física</a></li>
+                    <li><a href="biologia.html">Biologia</a></li>
+                </ul>
+            </details>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Gabriel Oliveira Brighi Sanches</p>
+                <p>Estudante do Ensino Médio Técnico - Internet das Coisas</p>
+                <p>Senac Nações Unidas</p>
+                <p class="quote">"O conhecimento que você cultiva hoje florescerá amanhã."</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

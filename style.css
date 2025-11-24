@@ -1,0 +1,3920 @@
+/* Reset e variáveis */
+:root {
+  --ferrari-red: #e32121;
+  --ferrari-red-dark: #b30000;
+  --ferrari-yellow: #ffcc00;
+  --dark-bg: #0a0a0a;
+  --dark-gray: #1a1a1a;
+  --light-gray: #f5f5f5;
+  --text-white: #ffffff;
+  --text-gray: #cccccc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background-color: rgba(10, 10, 10, 0.95);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+header.scrolled {
+  background-color: rgba(10, 10, 10, 0.98);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background-color: var(--ferrari-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: 1px;
+}
+
+.logo-text span {
+  color: var(--ferrari-red);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--text-white);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 5px 0;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  color: var(--ferrari-red);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--ferrari-red);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-white);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), 
+              url('https://images.unsplash.com/photo-16201375822-9ec3414a8b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 800px;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: var(--ferrari-red);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.hero-title span {
+  color: var(--ferrari-red);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: var(--text-gray);
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+  margin-bottom: 40px;
+  max-width: 700px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ferrari-red);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background-color: var(--ferrari-red);
+  color: white;
+  border: 2px solid var(--ferrari-red);
+}
+
+.btn-primary:hover {
+  background-color: var(--ferrari-red-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(227, 33, 33, 0.3);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background-color: white;
+  color: var(--dark-bg);
+  transform: translateY(-3px);
+}
+
+/* Main Content */
+.main-content {
+  padding: 80px 0;
+  background-color: var(--dark-bg);
+}
+
+.content-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.content-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.content-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.content-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.content-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 30px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.content-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.content-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos específicos para a página Currículo */
+.curriculum-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.curriculum-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.curriculum-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.curriculum-list {
+  list-style: none;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.curriculum-item {
+  background-color: var(--dark-bg);
+  border-left: 4px solid var(--ferrari-red);
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 0 8px 8px 0;
+  transition: all 0.3s ease;
+}
+
+.curriculum-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(227, 33, 33, 0.2);
+}
+
+.curriculum-item strong {
+  color: var(--ferrari-red);
+  font-weight: 600;
+}
+
+.curriculum-item li {
+  color: var(--text-white);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* Estilos específicos para a página Ciências da Natureza */
+.sciences-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.sciences-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.sciences-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.sciences-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.sciences-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 30px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sciences-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.sciences-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos para as abas de Ciências */
+.sciences-tabs {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  margin: 30px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sciences-tabs summary {
+  background-color: var(--ferrari-red);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  list-style: none;
+}
+
+.sciences-tabs summary:hover {
+  background-color: var(--ferrari-red-dark);
+}
+
+.sciences-tabs summary::-webkit-details-marker {
+  display: none;
+}
+
+.sciences-tabs summary::after {
+  content: '+';
+  float: right;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.sciences-tabs[open] summary::after {
+  content: '-';
+}
+
+.abas {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.abas li {
+  margin: 0;
+}
+
+.abas a {
+  display: block;
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  text-decoration: none;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+}
+
+.abas a:hover {
+  background-color: var(--ferrari-red);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(227, 33, 33, 0.3);
+}
+
+/* Estilos específicos para a página Ciências Humanas */
+.human-sciences-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.human-sciences-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.human-sciences-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.human-sciences-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.human-sciences-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 30px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.human-sciences-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.human-sciences-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos para as abas de Ciências Humanas */
+.human-sciences-tabs {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  margin: 30px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.human-sciences-tabs summary {
+  background-color: var(--ferrari-red);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  list-style: none;
+}
+
+.human-sciences-tabs summary:hover {
+  background-color: var(--ferrari-red-dark);
+}
+
+.human-sciences-tabs summary::-webkit-details-marker {
+  display: none;
+}
+
+.human-sciences-tabs summary::after {
+  content: '+';
+  float: right;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.human-sciences-tabs[open] summary::after {
+  content: '-';
+}
+
+.human-sciences-abas {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.human-sciences-abas li {
+  margin: 0;
+}
+
+.human-sciences-abas a {
+  display: block;
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  text-decoration: none;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+}
+
+.human-sciences-abas a:hover {
+  background-color: var(--ferrari-red);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(227, 33, 33, 0.3);
+}
+
+/* Estilos específicos para a página Linguagens */
+.languages-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.languages-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.languages-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.languages-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.languages-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 30px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.languages-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.languages-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos para as abas de Linguagens */
+.languages-tabs {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  margin: 30px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.languages-tabs summary {
+  background-color: var(--ferrari-red);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  list-style: none;
+}
+
+.languages-tabs summary:hover {
+  background-color: var(--ferrari-red-dark);
+}
+
+.languages-tabs summary::-webkit-details-marker {
+  display: none;
+}
+
+.languages-tabs summary::after {
+  content: '+';
+  float: right;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.languages-tabs[open] summary::after {
+  content: '-';
+}
+
+.languages-abas {
+  list-style: none;
+  padding: 20px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.languages-abas li {
+  margin: 0;
+}
+
+.languages-abas a {
+  display: block;
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  text-decoration: none;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: 500;
+}
+
+.languages-abas a:hover {
+  background-color: var(--ferrari-red);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(227, 33, 33, 0.3);
+}
+
+/* Estilos específicos para a página Matemática */
+.math-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.math-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.math-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.math-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.math-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 30px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.math-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.math-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos específicos para a página IoT */
+.iot-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.iot-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.iot-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.iot-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.iot-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 30px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.iot-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.iot-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos específicos para a página Hobbies */
+.hobbies-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hobbies-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.hobbies-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.hobbies-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin: 40px 0;
+}
+
+.hobby-item {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hobby-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--ferrari-red);
+  transition: width 0.3s ease;
+}
+
+.hobby-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.2);
+}
+
+.hobby-item:hover::before {
+  width: 8px;
+}
+
+.hobby-item h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hobby-item p {
+  color: var(--text-gray);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.hobbies-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hobbies-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.hobbies-figure img:hover {
+  transform: scale(1.02);
+}
+
+.hobbies-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos específicos para a página Contato & Votação */
+.contact-voting-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.contact-voting-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.contact-voting-section h1 span {
+  color: var(--ferrari-red);
+}
+
+.contact-voting-section p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+/* Caixas de conteúdo */
+.contact-box,
+.voting-box,
+.ranking-box {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 30px;
+  margin: 40px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact-header,
+.voting-header,
+.ranking-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-icon,
+.voting-icon,
+.ranking-icon {
+  font-size: 2rem;
+}
+
+.contact-header h2,
+.voting-header h2,
+.ranking-header h2 {
+  color: var(--text-white);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.voting-badge {
+  background-color: var(--ferrari-red);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.contact-content,
+.voting-content,
+.ranking-content {
+  margin-bottom: 25px;
+}
+
+.contact-content p,
+.voting-content p,
+.ranking-content p {
+  color: var(--text-gray);
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+/* Formulário de Contato */
+.contact-form {
+  margin-top: 25px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--dark-gray);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-white);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--ferrari-red);
+  box-shadow: 0 0 0 2px rgba(227, 33, 33, 0.2);
+}
+
+.form-group label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  color: var(--text-gray);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  background-color: var(--dark-gray);
+  padding: 0 5px;
+}
+
+.form-group.focused label,
+.form-control:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 12px;
+  font-size: 0.8rem;
+  color: var(--ferrari-red);
+}
+
+/* Grid de Votação */
+.voting-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.project-card {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.project-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.project-badge {
+  display: inline-block;
+  background-color: var(--ferrari-red);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.project-card h3 {
+  color: var(--text-white);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.project-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.vote-count {
+  color: var(--ferrari-red);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Ranking */
+.ranking-container {
+  margin-top: 25px;
+}
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background-color: var(--dark-gray);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ranking-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--ferrari-red);
+}
+
+.ranking-gold {
+  border-left: 4px solid #FFD700;
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+}
+
+.ranking-silver {
+  border-left: 4px solid #C0C0C0;
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent);
+}
+
+.ranking-bronze {
+  border-left: 4px solid #CD7F32;
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent);
+}
+
+.ranking-position {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+}
+
+.position-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ferrari-red);
+}
+
+.ranking-icon {
+  font-size: 1.8rem;
+}
+
+.ranking-info {
+  flex: 1;
+}
+
+.ranking-name {
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 5px;
+}
+
+.ranking-votes {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+}
+
+.ranking-bar {
+  width: 100px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ranking-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.box-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  justify-content: center;
+}
+
+/* Estilos específicos para a página Biologia */
+.biology-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.biology-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.biology-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.biology-intro {
+  margin-bottom: 40px;
+}
+
+.biology-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Áreas da Biologia */
+.biology-areas {
+  margin: 50px 0;
+}
+
+.biology-areas h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.biology-areas h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.area-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.area-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.area-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.area-card:hover::before {
+  transform: scaleX(1);
+}
+
+.area-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.area-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.area-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Conteúdo Principal */
+.biology-content {
+  margin: 50px 0;
+}
+
+.content-block {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.content-block:hover {
+  border-color: var(--ferrari-red);
+  transform: translateY(-2px);
+}
+
+.content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.content-block h2::before {
+  content: '🔬';
+  font-size: 1.2rem;
+}
+
+.content-block p {
+  color: var(--text-gray);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.biology-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.biology-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.biology-figure img:hover {
+  transform: scale(1.02);
+}
+
+.biology-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Estilos específicos para a página Física */
+.physics-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.physics-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.physics-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.physics-intro {
+  margin-bottom: 40px;
+}
+
+.physics-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Ramos da Física */
+.physics-areas {
+  margin: 50px 0;
+}
+
+.physics-areas h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.physics-areas h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+/* Conteúdo Principal da Física */
+.physics-content {
+  margin: 50px 0;
+}
+
+.physics-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.physics-content .content-block h2::before {
+  content: '⚛️';
+  font-size: 1.2rem;
+}
+
+.physics-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.physics-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.physics-figure img:hover {
+  transform: scale(1.02);
+}
+
+.physics-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Leis da Física */
+.physics-laws {
+  margin: 50px 0;
+}
+
+.physics-laws h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.physics-laws h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.laws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.law-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.law-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.law-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.law-card:hover::before {
+  transform: scaleX(1);
+}
+
+.law-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.law-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Estilos específicos para a página Química */
+.chemistry-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.chemistry-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.chemistry-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.chemistry-intro {
+  margin-bottom: 40px;
+}
+
+.chemistry-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Ramos da Química */
+.chemistry-areas {
+  margin: 50px 0;
+}
+
+.chemistry-areas h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.chemistry-areas h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+/* Conteúdo Principal da Química */
+.chemistry-content {
+  margin: 50px 0;
+}
+
+.chemistry-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chemistry-content .content-block h2::before {
+  content: '🧪';
+  font-size: 1.2rem;
+}
+
+.chemistry-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chemistry-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.chemistry-figure img:hover {
+  transform: scale(1.02);
+}
+
+.chemistry-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Elementos Químicos */
+.chemistry-elements {
+  margin: 50px 0;
+}
+
+.chemistry-elements h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.chemistry-elements h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.elements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.element-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.element-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.element-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.element-card:hover::before {
+  transform: scaleX(1);
+}
+
+.element-symbol {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--ferrari-red);
+  margin-bottom: 15px;
+  display: block;
+  background: rgba(227, 33, 33, 0.1);
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  border: 2px solid var(--ferrari-red);
+}
+
+.element-card h3 {
+  color: var(--text-white);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.element-card p {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Estilos específicos para a página História */
+.history-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.history-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.history-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.history-intro {
+  margin-bottom: 40px;
+}
+
+.history-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Períodos Históricos */
+.history-periods {
+  margin: 50px 0;
+}
+
+.history-periods h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.history-periods h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.periods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.period-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.period-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.period-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.period-card:hover::before {
+  transform: scaleX(1);
+}
+
+.period-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.period-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.period-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Conteúdo Principal da História */
+.history-content {
+  margin: 50px 0;
+}
+
+.history-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-content .content-block h2::before {
+  content: '📜';
+  font-size: 1.2rem;
+}
+
+.history-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.history-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.history-figure img:hover {
+  transform: scale(1.02);
+}
+
+.history-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Grandes Civilizações */
+.history-civilizations {
+  margin: 50px 0;
+}
+
+.history-civilizations h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.history-civilizations h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.civilizations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.civilization-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.civilization-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.civilization-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.civilization-card:hover::before {
+  transform: scaleX(1);
+}
+
+.civilization-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.civilization-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.civilization-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Estilos específicos para a página Geografia */
+.geography-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.geography-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.geography-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.geography-intro {
+  margin-bottom: 40px;
+}
+
+.geography-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Ramos da Geografia */
+.geography-areas {
+  margin: 50px 0;
+}
+
+.geography-areas h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.geography-areas h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+/* Conteúdo Principal da Geografia */
+.geography-content {
+  margin: 50px 0;
+}
+
+.geography-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.geography-content .content-block h2::before {
+  content: '🗺️';
+  font-size: 1.2rem;
+}
+
+.geography-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.geography-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.geography-figure img:hover {
+  transform: scale(1.02);
+}
+
+.geography-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Grandes Regiões Brasileiras */
+.geography-regions {
+  margin: 50px 0;
+}
+
+.geography-regions h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.geography-regions h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.regions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.region-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.region-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.region-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.region-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Estilos específicos para a página Filosofia */
+.philosophy-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.philosophy-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.philosophy-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.philosophy-intro {
+  margin-bottom: 40px;
+}
+
+.philosophy-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Conteúdo Principal da Filosofia */
+.philosophy-content {
+  margin: 50px 0;
+}
+
+.philosophy-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.philosophy-content .content-block h2::before {
+  content: '💭';
+  font-size: 1.2rem;
+}
+
+.philosophy-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.philosophy-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.philosophy-figure img:hover {
+  transform: scale(1.02);
+}
+
+.philosophy-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Grandes Pensadores */
+.philosophy-thinkers {
+  margin: 50px 0;
+}
+
+.philosophy-thinkers h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.philosophy-thinkers h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.thinkers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.thinker-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.thinker-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.thinker-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.thinker-card:hover::before {
+  transform: scaleX(1);
+}
+
+.thinker-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.thinker-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.thinker-card p {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Escolas Filosóficas */
+.philosophy-schools {
+  margin: 50px 0;
+}
+
+.philosophy-schools h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.philosophy-schools h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.schools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.school-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.school-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.school-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.school-card:hover::before {
+  transform: scaleX(1);
+}
+
+.school-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.school-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Estilos específicos para a página Português */
+.portuguese-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.portuguese-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.portuguese-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.portuguese-intro {
+  margin-bottom: 40px;
+}
+
+.portuguese-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Áreas do Português */
+.portuguese-areas {
+  margin: 50px 0;
+}
+
+.portuguese-areas h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.portuguese-areas h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+/* Conteúdo Principal do Português */
+.portuguese-content {
+  margin: 50px 0;
+}
+
+.portuguese-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portuguese-content .content-block h2::before {
+  content: '📚';
+  font-size: 1.2rem;
+}
+
+.portuguese-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.portuguese-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.portuguese-figure img:hover {
+  transform: scale(1.02);
+}
+
+.portuguese-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Grandes Autores */
+.portuguese-authors {
+  margin: 50px 0;
+}
+
+.portuguese-authors h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.portuguese-authors h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.authors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.author-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.author-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.author-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.author-card:hover::before {
+  transform: scaleX(1);
+}
+
+.author-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.author-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.author-card p {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Gêneros Literários */
+.portuguese-genres {
+  margin: 50px 0;
+}
+
+.portuguese-genres h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.portuguese-genres h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.genres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.genre-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.genre-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.genre-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.genre-card:hover::before {
+  transform: scaleX(1);
+}
+
+.genre-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.genre-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Estilos específicos para a página Inglês */
+.english-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.english-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.english-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.english-intro {
+  margin-bottom: 40px;
+}
+
+.english-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Habilidades do Inglês */
+.english-skills {
+  margin: 50px 0;
+}
+
+.english-skills h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.english-skills h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.skill-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.skill-card:hover::before {
+  transform: scaleX(1);
+}
+
+.skill-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.skill-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.skill-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Conteúdo Principal do Inglês */
+.english-content {
+  margin: 50px 0;
+}
+
+.english-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.english-content .content-block h2::before {
+  content: '🌍';
+  font-size: 1.2rem;
+}
+
+.english-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.english-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.english-figure img:hover {
+  transform: scale(1.02);
+}
+
+.english-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Níveis de Proficiência */
+.english-levels {
+  margin: 50px 0;
+}
+
+.english-levels h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.english-levels h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.level-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.level-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.level-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.level-card:hover::before {
+  transform: scaleX(1);
+}
+
+.level-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.level-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.level-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Dicas de Aprendizado */
+.english-tips {
+  margin: 50px 0;
+}
+
+.english-tips h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.english-tips h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.tip-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.tip-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.tip-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.tip-card:hover::before {
+  transform: scaleX(1);
+}
+
+.tip-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.tip-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Estilos específicos para a página Artes */
+.arts-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.arts-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.arts-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.arts-intro {
+  margin-bottom: 40px;
+}
+
+.arts-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Linguagens Artísticas */
+.arts-languages {
+  margin: 50px 0;
+}
+
+.arts-languages h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.arts-languages h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.language-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.language-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.language-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.language-card:hover::before {
+  transform: scaleX(1);
+}
+
+.language-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.language-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.language-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Conteúdo Principal das Artes */
+.arts-content {
+  margin: 50px 0;
+}
+
+.arts-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arts-content .content-block h2::before {
+  content: '🎨';
+  font-size: 1.2rem;
+}
+
+.arts-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arts-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.arts-figure img:hover {
+  transform: scale(1.02);
+}
+
+.arts-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Movimentos Artísticos */
+.arts-movements {
+  margin: 50px 0;
+}
+
+.arts-movements h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.arts-movements h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.movements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.movement-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.movement-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.movement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.movement-card:hover::before {
+  transform: scaleX(1);
+}
+
+.movement-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.movement-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.movement-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Artistas Brasileiros */
+.arts-artists {
+  margin: 50px 0;
+}
+
+.arts-artists h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.arts-artists h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.artist-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.artist-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.artist-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.artist-card:hover::before {
+  transform: scaleX(1);
+}
+
+.artist-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.artist-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Estilos específicos para a página Educação Física */
+.physical-education-section {
+  background-color: var(--dark-gray);
+  border-radius: 10px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.physical-education-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.physical-education-section h1 span {
+  color: var(--ferrari-red);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.physical-education-intro {
+  margin-bottom: 40px;
+}
+
+.physical-education-intro p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-bottom: 0;
+}
+
+/* Dimensões da Educação Física */
+.physical-education-dimensions {
+  margin: 50px 0;
+}
+
+.physical-education-dimensions h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.physical-education-dimensions h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.dimension-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.dimension-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.dimension-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.dimension-card:hover::before {
+  transform: scaleX(1);
+}
+
+.dimension-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.dimension-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.dimension-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Conteúdo Principal da Educação Física */
+.physical-education-content {
+  margin: 50px 0;
+}
+
+.physical-education-content .content-block h2 {
+  color: var(--ferrari-red);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.physical-education-content .content-block h2::before {
+  content: '💪';
+  font-size: 1.2rem;
+}
+
+.physical-education-figure {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.physical-education-figure img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.physical-education-figure img:hover {
+  transform: scale(1.02);
+}
+
+.physical-education-figure figcaption {
+  color: var(--text-gray);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Modalidades Esportivas */
+.physical-education-sports {
+  margin: 50px 0;
+}
+
+.physical-education-sports h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.physical-education-sports h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.sport-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sport-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.sport-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.sport-card:hover::before {
+  transform: scaleX(1);
+}
+
+.sport-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.sport-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.sport-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Benefícios da Atividade Física */
+.physical-education-benefits {
+  margin: 50px 0;
+}
+
+.physical-education-benefits h2 {
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.physical-education-benefits h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--ferrari-red);
+  border-radius: 2px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.benefit-card {
+  background-color: var(--dark-bg);
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.benefit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ferrari-red), var(--ferrari-red-dark));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(227, 33, 33, 0.1);
+  border-color: var(--ferrari-red);
+}
+
+.benefit-card:hover::before {
+  transform: scaleX(1);
+}
+
+.benefit-card h3 {
+  color: var(--ferrari-red);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.benefit-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Navegação entre páginas */
+.page-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.page-navigation .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.page-navigation .btn-primary {
+  background-color: var(--ferrari-red);
+  color: white;
+  border: 2px solid var(--ferrari-red);
+}
+
+.page-navigation .btn-primary:hover {
+  background-color: var(--ferrari-red-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(227, 33, 33, 0.3);
+}
+
+.page-navigation .btn-secondary {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.page-navigation .btn-secondary:hover {
+  background-color: white;
+  color: var(--dark-bg);
+  transform: translateY(-3px);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap;
+  }
+  
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 20px;
+  }
+  
+  nav ul.show {
+    display: flex;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .hero-stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .hero-btns {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .content-section,
+  .curriculum-section,
+  .sciences-section,
+  .human-sciences-section,
+  .languages-section,
+  .math-section,
+  .iot-section,
+  .hobbies-section,
+  .contact-voting-section,
+  .biology-section,
+  .physics-section,
+  .chemistry-section,
+  .history-section,
+  .geography-section,
+  .philosophy-section,
+  .portuguese-section,
+  .english-section,
+  .arts-section,
+  .physical-education-section {
+    padding: 25px;
+  }
+  
+  .content-section h1,
+  .curriculum-section h1,
+  .sciences-section h1,
+  .human-sciences-section h1,
+  .languages-section h1,
+  .math-section h1,
+  .iot-section h1,
+  .hobbies-section h1,
+  .contact-voting-section h1,
+  .biology-section h1,
+  .physics-section h1,
+  .chemistry-section h1,
+  .history-section h1,
+  .geography-section h1,
+  .philosophy-section h1,
+  .portuguese-section h1,
+  .english-section h1,
+  .arts-section h1,
+  .physical-education-section h1 {
+    font-size: 2rem;
+  }
+  
+  .areas-grid,
+  .thinkers-grid,
+  .schools-grid,
+  .authors-grid,
+  .genres-grid,
+  .skills-grid,
+  .levels-grid,
+  .tips-grid,
+  .languages-grid,
+  .movements-grid,
+  .artists-grid,
+  .dimensions-grid,
+  .sports-grid,
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-navigation {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .page-navigation .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

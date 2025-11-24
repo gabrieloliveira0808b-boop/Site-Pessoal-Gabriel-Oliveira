@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hobbies • Gabriel Sanches</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">Gabriel<span>Sanches</span></div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../pages/curriculo.html">Currículo</a></li>
+          <li><a href="../pages/ciencias-da-natureza.html">Ciências da Natureza</a></li>
+          <li><a href="../pages/ciencias-humanas.html">Ciências Humanas</a></li>
+          <li><a href="../pages/linguagens.html">Linguagens</a></li>
+          <li><a href="../pages/matematica.html">Matemática</a></li>
+          <li><a href="../pages/iot.html">IoT</a></li>
+          <li><a href="../pages/hobbies.html">Hobbies</a></li>
+          <li><a href="../pages/votacao.html">Votação</a></li>
+
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <section class="hobbies-section">
+        <h1>Meus <span>Hobbies</span></h1>
+        <p>Além dos estudos, dedico parte do meu tempo a atividades que me trazem prazer e relaxamento. Estas são algumas das minhas principais paixões:</p>
+        
+        <div class="hobbies-grid">
+          <div class="hobby-item">
+            <h3>🎬 Filmes e Séries</h3>
+            <p>Adoro terror, suspense, ficção cíentifica e aventura.</p>
+          </div>
+          
+          <div class="hobby-item">
+            <h3>⚽ Futebol</h3>
+            <p>Seja assistindo um Derby em uma tarde de domingo, apreciando um Klopp x Guardiola pela Premier League em um sábado de manhã ou jogando bola com os amigos, o futebol é parte central da minha diversão.</p>
+          </div>
+          
+          <div class="hobby-item">
+            <h3>📚 Leitura</h3>
+            <p>Livros de terror, ficcção cíentifica, ou até mesmo temáticas religiosas me agradam.</p>
+          </div>
+          
+          <div class="hobby-item">
+            <h3>🎮 Jogos</h3>
+            <p>FIFA, Minecraft, GTA, Clash Royale, Euro Truck Simulator, Far Cry... Os jogos são parte central do lazer nos finais de semana.</p>
+          </div>
+        </div>
+
+        <div class="hobbies-figure">
+          <img src="../img/imagem de hobbies.png" alt="Imagem ilustrativa representando diversos hobbies como livros, controles de videogame, bola de futebol e pipoca de cinema">
+          <figcaption>Meus principais hobbies - atividades que equilibram estudo e lazer</figcaption>
+        </div>
+
+        <p>Cada um desses hobbies contribui de forma única para meu desenvolvimento pessoal e profissional, trazendo diferentes perspectivas e formas de pensar para o meu dia a dia.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <p>"Sem lazer, não há aprendizado."</p>
+      <p class="quote">- Provérbio Popular</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const nav = document.querySelector('nav ul');
+      
+      mobileMenuBtn.addEventListener('click', function() {
+        nav.classList.toggle('show');
+      });
+
+      // Header scroll effect
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

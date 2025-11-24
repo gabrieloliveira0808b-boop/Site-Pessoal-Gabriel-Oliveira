@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato & Votação - Site Pessoal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">R</div>
+                <div class="logo-text">Site<span>Pessoal</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="curriculo.html">Currículo</a></li>
+                    <li><a href="ciencias-da-natureza.html">Ciências da Natureza</a></li>
+                    <li><a href="ciencias-humanas.html">Ciências Humanas</a></li>
+                    <li><a href="linguagens.html">Linguagens</a></li>
+                    <li><a href="matematica.html">Matemática</a></li>
+                    <li><a href="iot.html">IoT</a></li>
+                    <li><a href="hobbies.html">Hobbies</a></li>
+                    <li><a href="contact-voting.html">Contato & Votação</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="contact-voting-section">
+                <h1>Contato & <span>Votação</span></h1>
+                <p>Entre em contato para colaborações e ajude-me a identificar meus melhores trabalhos através do sistema de votação interativo.</p>
+
+                <!-- SEÇÃO DE CONTATO -->
+                <div class="contact-box">
+                    <div class="contact-header">
+                        <div class="contact-icon">📧</div>
+                        <h2>Entre em Contato</h2>
+                    </div>
+                    <div class="contact-content">
+                        <p>Envie sua mensagem e entrarei em contato o mais breve possível. Estou sempre aberto a novas ideias, colaborações e oportunidades.</p>
+                    </div>
+                   
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" id="name" name="name" class="form-control" required>
+                                <label for="name">Nome Completo</label>
+                            </div>
+                           
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" class="form-control" required>
+                                <label for="email">E-mail</label>
+                            </div>
+                           
+                            <div class="form-group">
+                                <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+                                <label for="message">Mensagem</label>
+                            </div>
+                           
+                            <button type="submit" class="btn btn-primary">
+                                <span>Enviar Mensagem</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO DE VOTAÇÃO -->
+                <div class="voting-box">
+                    <div class="voting-header">
+                        <div class="voting-icon">⭐</div>
+                        <h2>Sistema de Votação</h2>
+                        <span class="voting-badge">Vote uma vez por dia</span>
+                    </div>
+                    <div class="voting-content">
+                        <p>Ajude-me a identificar meu melhor trabalho! Vote no projeto que mais gostou e acompanhe o ranking em tempo real.</p>
+                    </div>
+
+                    <div class="voting-grid">
+                        <div class="project-card">
+                            <div class="project-icon">🌐</div>
+                            <span class="project-badge">IoT - Projeto em Destaque</span>
+                            <h3>Projeto Sensor de Gás com Arduino</h3>
+                            <p>Projeto realizado com Arduino UNO, em que o grupo desenvolveu um sensor de gás funcional que deteca a presença e apita um buzzer e acende um led ao identificar. Ótimo para segurança residencial!</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary vote-btn" data-project="iot">Votar neste Projeto</button>
+                                <span class="vote-count" id="iot-votes">0 votos</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-icon">🧪</div>
+                            <span class="project-badge">Ciências da Natureza</span>
+                            <h3>Aula invertida sobre éteres</h3>
+                            <p>Apresentação completa, acessível e exemplificada sobre a função éter, formada por dois carbonos ligados a um oxigênio. Ótimo trabalho para aprendizado de química orgânica!</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary vote-btn" data-project="natureza">Votar neste Projeto</button>
+                                <span class="vote-count" id="natureza-votes">0 votos</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-icon">🔗</div>
+                            <span class="project-badge">Linguagens</span>
+                            <h3>Revista de Linguagens</h3>
+                            <p>Um trabalho monumental, mas gratificante ao ver resultado. Projeto que envolve um trabalho coletivo exemplar, reunindo, em uma só revista, os melhores trabalhos de português, inglês, educação física e artes. É como uma exposição de arte moderna!</p>
+                            <div class="card-actions">
+                                <button class="btn btn-primary vote-btn" data-project="linguagens">Votar neste Projeto</button>
+                                <span class="vote-count" id="linguagens-votes">0 votos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RANKING EM TEMPO REAL -->
+                <div class="ranking-box">
+                    <div class="ranking-header">
+                        <div class="ranking-icon">🏆</div>
+                        <h2>Ranking em Tempo Real</h2>
+                    </div>
+                    <div class="ranking-content">
+                        <p>Acompanhe a preferência dos visitantes e veja quais projetos estão se destacando!</p>
+                    </div>
+                   
+                    <div class="ranking-container">
+                        <div class="ranking-list" id="ranking-list">
+                            <!-- Ranking será gerado dinamicamente -->
+                        </div>
+                    </div>
+                   
+                    <div class="box-actions">
+                        <a href="../index.html" class="btn btn-primary">Voltar ao Início</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 Site Pessoal. Todos os direitos reservados.</p>
+            <p class="quote">"Sem lazer, não há aprendizado."</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de Votação com LocalStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar votos se não existirem
+            if (!localStorage.getItem('votes')) {
+                const initialVotes = {
+                    iot: 0,
+                    natureza: 0,
+                    linguagens: 0
+                };
+                localStorage.setItem('votes', JSON.stringify(initialVotes));
+            }
+
+            // Carregar votos
+            const votes = JSON.parse(localStorage.getItem('votes'));
+           
+            // Atualizar contadores na página
+            updateVoteCounts(votes);
+            updateRanking(votes);
+
+            // Adicionar event listeners para os botões de votação
+            document.querySelectorAll('.vote-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const project = this.getAttribute('data-project');
+                    voteForProject(project);
+                });
+            });
+
+            // Sistema de formulário de contato
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+               
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                // Simular envio do formulário
+                const contactData = {
+                    name: name,
+                    email: email,
+                    message: message,
+                    timestamp: new Date().toISOString()
+                };
+
+                // Salvar no localStorage (simulando banco de dados)
+                let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+                contacts.push(contactData);
+                localStorage.setItem('contacts', JSON.stringify(contacts));
+
+                // Mostrar mensagem de sucesso
+                alert('Mensagem enviada com sucesso! Obrigado pelo contato.');
+               
+                // Limpar formulário
+                this.reset();
+            });
+
+            // Animações para os campos do formulário
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+               
+                input.addEventListener('blur', function() {
+                    if (this.value === '') {
+                        this.parentElement.classList.remove('focused');
+                    }
+                });
+            });
+
+            // Mobile menu functionality
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.classList.toggle('show');
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+
+        function voteForProject(project) {
+            const votes = JSON.parse(localStorage.getItem('votes'));
+           
+            // Verificar se o usuário já votou hoje
+            const lastVoteDate = localStorage.getItem('lastVoteDate');
+            const today = new Date().toDateString();
+           
+            if (lastVoteDate === today) {
+                alert('Você já votou hoje. Volte amanhã para votar novamente!');
+                return;
+            }
+
+            // Registrar voto
+            votes[project]++;
+            localStorage.setItem('votes', JSON.stringify(votes));
+            localStorage.setItem('lastVoteDate', today);
+
+            // Atualizar interface
+            updateVoteCounts(votes);
+            updateRanking(votes);
+
+            // Efeito visual de confirmação
+            const button = document.querySelector([data-project="${project}"]);
+            button.innerHTML = '✅ Voto Computado!';
+            button.disabled = true;
+           
+            setTimeout(() => {
+                button.innerHTML = 'Votar neste Projeto';
+                button.disabled = false;
+            }, 2000);
+        }
+
+        function updateVoteCounts(votes) {
+            document.getElementById('iot-votes').textContent = votes.iot + ' votos';
+            document.getElementById('natureza-votes').textContent = votes.natureza + ' votos';
+            document.getElementById('linguagens-votes').textContent = votes.linguagens + ' votos';
+        }
+
+        function updateRanking(votes) {
+            const projects = [
+                { name: 'Sensor de Gás', votes: votes.iot, id: 'iot', icon: '🌐' },
+                { name: 'Aula Invertida', votes: votes.natureza, id: 'natureza', icon: '🧪' },
+                { name: 'Revista de Linguagens', votes: votes.linguagens, id: 'linguagens', icon: '🔗' }
+            ];
+
+            // Ordenar por votos (decrescente)
+            projects.sort((a, b) => b.votes - a.votes);
+
+            const rankingList = document.getElementById('ranking-list');
+            rankingList.innerHTML = '';
+
+            projects.forEach((project, index) => {
+                const rankingItem = document.createElement('div');
+                rankingItem.className = 'ranking-item';
+               
+                // Destaque para o primeiro lugar
+                if (index === 0) {
+                    rankingItem.classList.add('ranking-gold');
+                } else if (index === 1) {
+                    rankingItem.classList.add('ranking-silver');
+                } else if (index === 2) {
+                    rankingItem.classList.add('ranking-bronze');
+                }
+
+                rankingItem.innerHTML = `
+                    <div class="ranking-position">
+                        <span class="position-number">${index + 1}º</span>
+                    </div>
+                    <div class="ranking-icon">${project.icon}</div>
+                    <div class="ranking-info">
+                        <div class="ranking-name">${project.name}</div>
+                        <div class="ranking-votes">${project.votes} votos</div>
+                    </div>
+                    <div class="ranking-bar">
+                        <div class="ranking-progress" style="width: ${(project.votes / Math.max(...projects.map(p => p.votes)) * 100) || 0}%"></div>
+                    </div>
+                `;
+               
+                rankingList.appendChild(rankingItem);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT • Gabriel Oliveira Brighi Sanches</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">G</div>
+                <div class="logo-text">Gabriel<span>Sanches</span></div>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="curriculo.html">Currículo</a></li>
+                    <li><a href="ciencias-da-natureza.html">Ciências da Natureza</a></li>
+                    <li><a href="ciencias-humanas.html">Ciências Humanas</a></li>
+                    <li><a href="linguagens.html">Linguagens</a></li>
+                    <li><a href="matematica.html">Matemática</a></li>
+                    <li><a href="iot.html">IoT</a></li>
+                    <li><a href="hobbies.html">Hobbies</a></li>
+                    <li><a href="votacao.html">Votaçã0</a></li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="iot-section">
+                <h1><span>IoT</span></h1>
+                
+                <p>A Internet das Coisas (IoT) é o conceito de conectar objetos físicos do cotidiano — como eletrodomésticos, veículos, sensores e máquinas — à internet, permitindo que eles coletem, troquem e processem dados. A área também envolve programação e manutenção de microcomputadores.</p>
+                
+                <figure class="iot-figure">
+                    <img src="../img/imagem de iot.png" alt="Imagem ilustrativa para a seção IoT">
+                    <figcaption>Programação, automação e manutenção são as três bases do conteúdo de Internet das Coisas</figcaption>
+                </figure>
+            </section>
+
+              <div class="iot-figure">
+                  <h2>Trabalhos realizados</h2>
+                        <img src="../img/iot 1.png" alt="">
+                        <figcaption>SafeGas.</figcaption>
+                    </div>
+
+                    <div class="iot-figure">
+                        <img src="../img/iot 2.png" alt="">
+                        <figcaption>Circuito Tinkercad do SafeGas.</figcaption>
+                    </div>
+
+                    <div class="iot-figure">
+                        <img src="../img/iot 3.png" alt="">
+                        <figcaption>Fluxograma do SafeGas.</figcaption>
+                    </div>
+
+                     <div class="english-figure">
+                        <img src="../img/iot 4.png" alt="">
+                        <figcaption>Projeto físico Arduino SafeGas.</figcaption>
+                    </div>
+
+                       <div class="english-figure">
+                        <img src="../img/iot 5.png" alt="">
+                        <figcaption>Conclusão sobre o projeto SafeGas.</figcaption>
+                    </div>
+
+
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Gabriel Oliveira Brighi Sanches</p>
+                <p>Estudante do Ensino Médio Técnico - Internet das Coisas</p>
+                <p>Senac Nações Unidas</p>
+                <p class="quote">"Protótipo educativo — esta estrutura será aperfeiçoada nas próximas tarefas."</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>
